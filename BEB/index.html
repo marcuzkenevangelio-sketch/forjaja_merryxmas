@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A December I Didn’t Expect · for Jaja</title>
+<meta name="claude:search" content="A personal interactive Christmas gift site for Jaja, themed around Sanrio’s Pochacco. It has a story timeline, polaroid photo slots, a love letter, a song playlist with a music-box jingle, flip cards, a small quiz and gift boxes. Soft mint, sky blue and red with falling snow. Like a digital Christmas card or scrapbook.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="pc" viewBox="0 0 100 100">
+<ellipse cx="16" cy="58" rx="11" ry="25" fill="#22252e" transform="rotate(14 16 58)"/><ellipse cx="84" cy="58" rx="11" ry="25" fill="#22252e" transform="rotate(-14 84 58)"/>
+<circle cx="50" cy="56" r="34" fill="#fff" stroke="#22252e" stroke-width="3"/>
+<circle cx="38" cy="54" r="3.8" fill="#22252e"/><circle cx="62" cy="54" r="3.8" fill="#22252e"/>
+<circle cx="31" cy="63" r="5" fill="#ffb4c0" opacity=".7"/><circle cx="69" cy="63" r="5" fill="#ffb4c0" opacity=".7"/>
+<ellipse cx="50" cy="62" rx="6" ry="4.5" fill="#22252e"/><path d="M43 69q7 7 14 0" fill="none" stroke="#22252e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M27 32Q48 2 74 26Q52 20 27 32Z" fill="#ef5b5b"/><ellipse cx="50" cy="29" rx="26" ry="5" fill="#fff" stroke="#22252e" stroke-width="2" transform="rotate(-8 50 29)"/><circle cx="76" cy="22" r="6" fill="#fff" stroke="#22252e" stroke-width="2"/></symbol></svg>
+<canvas id="snow"></canvas>
+
+<div id="gate"><div><svg class="p dog"><use href="#pc"/></svg><h1>Hi, Jaja! 🐾</h1><p>Pochacco has something for you.<br>Tap to open your Christmas gift.</p><button id="open">Open ♡</button></div></div>
+
+<nav><a href="#hero">Home</a><a href="#letter">Letter</a><a href="#story">Story</a><a href="#photos">Photos</a><a href="#songs">Songs</a><a href="#why">Why</a><a href="#play">Play</a><a href="#reply">Reply</a></nav>
+
+<section id="hero"><div class="rv"><svg class="p dog"><use href="#pc"/></svg><div class="script">for Jaja, from Ken</div><h1>A December<br>I Didn’t Expect</h1><p class="sub">Dec 5 → Christmas, with love from Manila</p>
+</div></section>
+
+<section id="letter"><h2 class="rv">A letter for you 💌</h2><p class="sub rv">Sit back, Jaja. It writes itself as you read.</p><div class="paper rv"><p><b>Dear Jaja,</b></p><div id="lt"></div><div class="sig" id="sg" style="opacity:0;transition:opacity 1s">With warmth, sincerity, and a little bit of longing from Manila,<br>Ken ♡</div></div><div style="text-align:center;margin-top:16px"><button id="skip">Show the whole letter</button></div></section>
+
+<section id="story"><h2 class="rv">Our little story</h2><p class="sub rv">Tap a moment to open it</p><div class="tl">
+<div class="card ev rv"><small>Dec 5</small><h3>The day we met</h3><p>We literally just met, and now I’m writing you a whole story. HAHAHA. I wouldn’t have believed it either.</p></div>
+<div class="card ev rv"><small>Week 1</small><h3>Drinks at DYD</h3><p>A spontaneous invitation I didn’t think much about, until you asked me to go out again. Ang bilis lang, no?</p></div>
+<div class="card ev rv"><small>Every week</small><h3>One hangout after another</h3><p>Random food trips, random conversations, and days we had nothing special to do. I enjoyed all of it.</p></div>
+<div class="card ev rv"><small>My birthday</small><h3>The surprise</h3><p>You were the first one to surprise me that way. Not extravagant, just genuine. That’s when I started looking at you differently.</p></div>
+<div class="card ev rv"><small>Late nights</small><h3>Nights at our house</h3><p>Staying up, laughing, talking about nothing. Moments I wish I could keep in a little time capsule.</p></div>
+<div class="card ev rv"><small>Surprise #2</small><h3>Doomsday tickets</h3><p>BRUHHH. HAHAHA. You planned everything ahead, and I noticed every little detail.</p></div>
+<div class="card ev rv"><small>Christmas</small><h3>Miles apart, still thinking of you</h3><p>I’ll be in Manila, but I’m bringing all these little memories with me.</p></div></div></section>
+
+<section id="photos"><h2 class="rv">Our polaroids</h2><p class="sub rv">Tap a frame to add a photo · tap the caption to rename it</p><div class="pg rv" id="pg"></div></section>
+
+<section id="songs"><h2 class="rv">Songs for you 🎧</h2><p class="sub rv">Songs that remind me of us</p>
+<div class="card rv" id="box"><div id="pl"></div></div></section>
+
+<section id="why"><h2 class="rv">Why you’re special</h2><p class="sub rv">Tap each card to flip</p><div class="fl rv" id="fl"></div></section>
+
+<section id="play"><h2 class="rv">How well do you know us?</h2><p class="sub rv" id="qs">Question 1 of 4</p><div class="card rv"><h3 id="qq" style="margin-top:0"></h3><div id="qo"></div></div></section>
+
+<section id="reply"><h2 class="rv">Tell Ken how you feel 💬</h2><p class="sub rv">No pressure, no right answer. If you’re not okay, he’d like to know.</p><div class="card rv"><div class="moods"><button class="mood" data-m="okay">😊 I’m okay</button><button class="mood" data-m="so-so">😐 So-so</button><button class="mood" data-m="not okay">😔 Not okay</button></div><textarea id="rt" rows="5" placeholder="Write anything you want to say about the letter, about us, or about how you’re doing…"></textarea><div style="text-align:center"><button id="rs">Send to Ken 🐾</button></div><p class="sub" id="rst" style="margin:12px 0 0"></p></div></section>
+
+<section class="end"><div class="rv"><svg class="p dog"><use href="#pc"/></svg><h2>Merry Christmas, Jaja</h2><p class="sub">Here’s to more December-like surprises, even when it’s no longer December. 🎄</p><button id="cf">One more hug from Pochacco</button></div></section>
+
+<script src="script.js"></script>
+</body>
+</html>
